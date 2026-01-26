@@ -35,8 +35,8 @@ export const AuthProvider = ({ children }) => {
     return user;
   };
 
-  const register = async (email, username, password, invitationCode, referralCode, legalConsent) => {
-    const response = await authService.register(email, username, password, invitationCode, referralCode, legalConsent);
+  const register = async (email, username, password, referralCode, legalConsent) => {
+    const response = await authService.register(email, username, password, referralCode, legalConsent);
     const { user, accessToken, refreshToken } = response.data;
 
     localStorage.setItem('accessToken', accessToken);

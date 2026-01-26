@@ -68,7 +68,7 @@ const ReferralsPage = () => {
               Invite Friends & Earn Credits
             </h1>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              Share the magic of MeowVerse and both earn 50 bonus credits!
+              Share the magic of MeowVerse and both earn 100 bonus credits!
             </p>
           </div>
 
@@ -166,14 +166,14 @@ const ReferralsPage = () => {
               {
                 step: '2',
                 title: 'Friend Signs Up',
-                description: 'They register and get 50 bonus credits.',
+                description: 'They register and get 100 bonus credits.',
                 icon: Users,
                 color: 'from-purple-500 to-violet-500'
               },
               {
                 step: '3',
                 title: 'Both Earn Credits',
-                description: 'You earn 50 credits after their first creation.',
+                description: 'You earn 100 credits after their first creation.',
                 icon: Award,
                 color: 'from-blue-500 to-cyan-500'
               }

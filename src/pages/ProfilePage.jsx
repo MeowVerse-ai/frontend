@@ -110,7 +110,9 @@ const ProfilePage = () => {
                       <Coins className="w-4 h-4" />
                       Credits Balance
                     </label>
-                    <p className="text-white font-semibold">{user?.credits || 0} credits</p>
+                    <p className="text-white font-semibold">
+                      {(user?.credits || 0) + (user?.purchased_credits || 0)} credits
+                    </p>
                   </div>
 
                   <div>

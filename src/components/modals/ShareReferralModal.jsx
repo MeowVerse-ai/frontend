@@ -5,7 +5,7 @@ const ShareReferralModal = ({ referralCode, onClose }) => {
   const [copied, setCopied] = useState(false);
   const referralLink = `${window.location.origin}/register?ref=${referralCode}`;
 
-  const shareMessage = `Join me on MeowVerse and create amazing AI-generated cat content! Use my referral code ${referralCode} to get 50 bonus credits when you sign up! ${referralLink}`;
+  const shareMessage = `Join me on MeowVerse and create amazing AI-generated cat content! Use my referral code ${referralCode} to get 100 bonus credits when you sign up! ${referralLink}`;
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(referralLink);
@@ -49,7 +49,7 @@ const ShareReferralModal = ({ referralCode, onClose }) => {
             Share with Friends
           </h2>
           <p className="text-gray-400">
-            Invite your friends and both earn 50 credits!
+            Invite your friends and both earn 100 credits!
           </p>
         </div>
 
@@ -126,11 +126,11 @@ const ShareReferralModal = ({ referralCode, onClose }) => {
             </li>
             <li className="flex items-start gap-2">
               <span className="text-pink-400 mt-0.5">✓</span>
-              <span>They get <strong className="text-white">50 bonus credits</strong> immediately</span>
+              <span>They get <strong className="text-white">100 bonus credits</strong> immediately</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-pink-400 mt-0.5">✓</span>
-              <span>You get <strong className="text-white">50 credits</strong> when they create their first Meowment</span>
+              <span>You get <strong className="text-white">100 credits</strong> when they create their first Meowment</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-pink-400 mt-0.5">✓</span>

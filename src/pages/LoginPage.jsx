@@ -5,15 +5,14 @@ import { useGoogleLogin } from '@react-oauth/google';
 import { authService } from '../services/auth.service';
 import Input from '../components/common/Input';
 import Button from '../components/common/Button';
-import { Mail, Lock, Sparkles, Key, X } from 'lucide-react';
+import { Mail, Lock, Sparkles, Gift, X } from 'lucide-react';
 
 const LoginPage = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [showBetaCodeModal, setShowBetaCodeModal] = useState(false);
-  const [betaCode, setBetaCode] = useState('');
+  const [showReferralModal, setShowReferralModal] = useState(false);
   const [referralCode, setReferralCode] = useState('');
   const [googleAccessToken, setGoogleAccessToken] = useState(null);
   const { login, setUser } = useAuth();
@@ -40,22 +39,18 @@ const LoginPage = () => {
     const googleLogin = useGoogleLogin({
       onSuccess: async (tokenResponse) => {
         setError('');
+        setGoogleAccessToken(tokenResponse.access_token);
         setLoading(true);
         try {
-          const result = await authService.googleOAuth(tokenResponse.access_token, betaCode);
-          localStorage.setItem('accessToken', result.data.accessToken);
-          localStorage.setItem('refreshToken', result.data.refreshToken);
-          setUser(result.data.user);
-          navigate('/');
-        } catch (err) {
-          const errorMessage = err.response?.data?.error || 'Google login failed';
-
-          if (errorMessage.includes('Beta access code is required')) {
-            setGoogleAccessToken(tokenResponse.access_token);
-            setShowBetaCodeModal(true);
+          const checkResult = await authService.googleOAuthCheck(tokenResponse.access_token);
+          if (checkResult.data?.isNewUser) {
+            setShowReferralModal(true);
           } else {
-            setError(errorMessage);
+            await completeGoogleLogin('');
           }
+        } catch (err) {
+          setError(err.response?.data?.error || 'Google login failed');
+          setGoogleAccessToken(null);
         } finally {
           setLoading(false);
         }
@@ -94,24 +89,27 @@ const LoginPage = () => {
     );
   };
 
-  const handleBetaCodeSubmit = async (e) => {
-    e.preventDefault();
-    if (!betaCode.trim()) {
-      setError('Please enter your beta access code');
+  const completeGoogleLogin = async (code) => {
+    if (!googleAccessToken) {
+      setError('Google login failed');
       return;
     }
-
     setError('');
     setLoading(true);
     try {
-      const result = await authService.googleOAuth(googleAccessToken, betaCode, referralCode.trim() || undefined);
+      const result = await authService.googleOAuth(
+        googleAccessToken,
+        code?.trim() || undefined
+      );
       localStorage.setItem('accessToken', result.data.accessToken);
       localStorage.setItem('refreshToken', result.data.refreshToken);
       setUser(result.data.user);
-      setShowBetaCodeModal(false);
+      setShowReferralModal(false);
+      setReferralCode('');
+      setGoogleAccessToken(null);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.error || 'Registration failed');
+      setError(err.response?.data?.error || 'Google login failed');
     } finally {
       setLoading(false);
     }
@@ -214,34 +212,33 @@ const LoginPage = () => {
           </div>
         </div>
 
-        <div className="mt-6 text-center">
-          <Link to="/" className="text-gray-500 hover:text-gray-400 text-sm">
-            ← Back to Home
-          </Link>
-        </div>
+      <div className="mt-6 text-center">
+        <Link to="/" className="text-gray-500 hover:text-gray-400 text-sm">
+          ← Back to Home
+        </Link>
       </div>
+    </div>
 
-      {/* Beta Code Modal */}
-      {showBetaCodeModal && (
+      {/* Referral Code Modal */}
+      {showReferralModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
           <div className="relative max-w-md w-full">
             <div className="absolute -inset-1 bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 rounded-3xl blur-xl opacity-75"></div>
             <div className="relative bg-slate-900 rounded-3xl p-8 border border-purple-500/30">
               <button
                 onClick={() => {
-                  setShowBetaCodeModal(false);
-                  setError('');
-                  setBetaCode('');
+                  setShowReferralModal(false);
                   setReferralCode('');
+                  setGoogleAccessToken(null);
                 }}
                 className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
               >
                 <X className="w-6 h-6" />
               </button>
 
-              <h2 className="text-2xl font-bold text-white mb-2">Beta Access Required</h2>
+              <h2 className="text-2xl font-bold text-white mb-2">Have a referral code?</h2>
               <p className="text-gray-400 mb-6">
-                Enter your beta access code to complete registration with Google.
+                Enter a referral code to get bonus credits, or skip to continue.
               </p>
 
               {error && (
@@ -250,36 +247,43 @@ const LoginPage = () => {
                 </div>
               )}
 
-              <form onSubmit={handleBetaCodeSubmit} className="space-y-4">
-                <Input
-                  type="text"
-                  label="Beta Access Code"
-                  placeholder="Enter your invitation code"
-                  value={betaCode}
-                  onChange={(e) => setBetaCode(e.target.value)}
-                  icon={Key}
-                  required
-                />
-
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  completeGoogleLogin(referralCode);
+                }}
+                className="space-y-4"
+              >
                 <Input
                   type="text"
                   label="Referral Code (Optional)"
-                  placeholder="Enter referral code (optional)"
+                  placeholder="Enter referral code"
                   value={referralCode}
                   onChange={(e) => setReferralCode(e.target.value)}
-                  icon={Sparkles}
+                  icon={Gift}
                 />
 
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="md"
-                  className="w-full"
-                  loading={loading}
-                >
-                  <Sparkles className="inline-block mr-2" size={20} />
-                  Complete Registration
-                </Button>
+                <div className="flex gap-3">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="md"
+                    className="w-full"
+                    onClick={() => completeGoogleLogin('')}
+                    disabled={loading}
+                  >
+                    Skip
+                  </Button>
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="md"
+                    className="w-full"
+                    loading={loading}
+                  >
+                    Continue
+                  </Button>
+                </div>
               </form>
             </div>
           </div>

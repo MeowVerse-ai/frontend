@@ -5,7 +5,7 @@ import { useGoogleLogin } from '@react-oauth/google';
 import { authService } from '../services/auth.service';
 import Input from '../components/common/Input';
 import Button from '../components/common/Button';
-import { Mail, Lock, User, Sparkles, Key, Gift } from 'lucide-react';
+import { Mail, Lock, User, Sparkles, Gift } from 'lucide-react';
 
 const RegisterPage = () => {
   const [searchParams] = useSearchParams();
@@ -13,7 +13,6 @@ const RegisterPage = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [invitationCode, setInvitationCode] = useState('');
   const [referralCode, setReferralCode] = useState('');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [marketingConsent, setMarketingConsent] = useState(false);
@@ -36,16 +35,11 @@ const RegisterPage = () => {
   const GoogleButton = ({ disabled }) => {
     const googleRegister = useGoogleLogin({
       onSuccess: async (tokenResponse) => {
-        if (!invitationCode.trim()) {
-          setError('Please enter your beta access code first');
-          return;
-        }
         setError('');
         setLoading(true);
         try {
           const result = await authService.googleOAuth(
             tokenResponse.access_token,
-            invitationCode,
             referralCode.trim() || undefined
           );
           localStorage.setItem('accessToken', result.data.accessToken);
@@ -99,12 +93,6 @@ const RegisterPage = () => {
     setEmailError('');
     setUsernameError('');
 
-    // Validation
-    if (!invitationCode.trim()) {
-      setError('Beta access code is required');
-      return;
-    }
-
     if (!acceptedTerms) {
       setError('You must accept the Terms of Service and Privacy Policy to register');
       return;
@@ -128,7 +116,7 @@ const RegisterPage = () => {
     setLoading(true);
 
     try {
-      await register(email, username, password, invitationCode, referralCode.trim() || undefined, {
+      await register(email, username, password, referralCode.trim() || undefined, {
         acceptedTerms,
         marketingConsent
       });
@@ -169,7 +157,7 @@ const RegisterPage = () => {
           <Link to="/" className="inline-block">
             <span className="text-5xl font-black gradient-text">MeowVerse</span>
           </Link>
-          <p className="text-gray-400 mt-2">Join the Beta! Access code required ✨</p>
+          <p className="text-gray-400 mt-2">Create your account and join the community ✨</p>
         </div>
 
         {/* Card */}
@@ -187,18 +175,8 @@ const RegisterPage = () => {
             <form onSubmit={handleSubmit} className="space-y-4">
               <Input
                 type="text"
-                label="Beta Access Code"
-                placeholder="Enter your invitation code"
-                value={invitationCode}
-                onChange={(e) => setInvitationCode(e.target.value)}
-                icon={Key}
-                required
-              />
-
-              <Input
-                type="text"
                 label="Referral Code (Optional)"
-                placeholder="Enter referral code to get 50 bonus credits"
+                placeholder="Enter referral code to get 100 bonus credits"
                 value={referralCode}
                 onChange={(e) => setReferralCode(e.target.value)}
                 icon={Gift}
@@ -318,7 +296,7 @@ const RegisterPage = () => {
 
             {/* Google OAuth Button */}
             {hasGoogleClient ? (
-              <GoogleButton disabled={loading || !invitationCode.trim()} />
+              <GoogleButton disabled={loading} />
             ) : (
               <button
                 type="button"

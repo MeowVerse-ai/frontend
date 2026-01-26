@@ -1180,7 +1180,7 @@ const PostDetailPage = () => {
               </div>
             </div>
             <div className="mb-6 text-base font-semibold text-white text-center bg-gradient-to-r from-pink-600/30 to-purple-600/30 border border-purple-400/40 rounded-xl px-4 py-3">
-              Share your referral code too — both you and your friend get 50 credits!
+              Share your referral code too — both you and your friend get 100 credits!
             </div>
             <div className="mb-6">
               <label className="text-sm font-medium text-gray-300 mb-3 block">Share via</label>

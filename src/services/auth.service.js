@@ -1,12 +1,11 @@
 import api from './api';
 
 export const authService = {
-  register: async (email, username, password, invitationCode, referralCode, legalConsent) => {
+  register: async (email, username, password, referralCode, legalConsent) => {
     const response = await api.post('/auth/register', {
       email,
       username,
       password,
-      invitationCode,
       referralCode,
       legalConsent,
     });
@@ -21,11 +20,16 @@ export const authService = {
     return response.data;
   },
 
-  googleOAuth: async (accessToken, invitationCode, referralCode) => {
+  googleOAuth: async (accessToken, referralCode) => {
     const response = await api.post('/auth/oauth/google', {
       accessToken,
-      invitationCode,
       referralCode,
+    });
+    return response.data;
+  },
+  googleOAuthCheck: async (accessToken) => {
+    const response = await api.post('/auth/oauth/google/check', {
+      accessToken,
     });
     return response.data;
   },

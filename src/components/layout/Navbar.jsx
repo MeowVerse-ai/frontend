@@ -70,7 +70,7 @@ const Navbar = () => {
                   <User size={18} />
                   <span>{user.username}</span>
                   <span className="px-2 py-0.5 bg-purple-600 rounded-full text-xs">
-                    {user.credits} ⚡
+                    {(user.credits || 0) + (user.purchased_credits || 0)} ⚡
                   </span>
                 </button>
 
@@ -150,7 +150,7 @@ const Navbar = () => {
                       <span className="font-semibold">{user.username}</span>
                     </div>
                     <span className="px-3 py-1 bg-purple-600 rounded-full text-sm font-bold">
-                      {user.credits} ⚡
+                      {(user.credits || 0) + (user.purchased_credits || 0)} ⚡
                     </span>
                   </div>
                 </div>

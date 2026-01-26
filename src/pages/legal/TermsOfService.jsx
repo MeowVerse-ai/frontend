@@ -41,7 +41,7 @@ const TermsOfService = () => {
 
             <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">3.1 Account Creation</h3>
             <p>
-              To use certain features of our Service, you must create an account. During beta, accounts require an invitation code.
+              To use certain features of our Service, you must create an account.
               You agree to:
             </p>
             <ul className="list-disc pl-6 space-y-2 mt-4">

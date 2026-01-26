@@ -70,7 +70,7 @@ const InviteFriendsCard = () => {
               </div>
               <div>
                 <h3 className="text-xl font-bold text-white">Invite Friends & Earn Credits</h3>
-                <p className="text-pink-100 text-sm">Give 50, Get 50 credits!</p>
+                <p className="text-pink-100 text-sm">Give 100, Get 100 credits!</p>
               </div>
             </div>
 
@@ -127,7 +127,7 @@ const InviteFriendsCard = () => {
             {/* How it works */}
             <div className="mt-4 p-3 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
               <p className="text-white text-xs leading-relaxed">
-                <strong>How it works:</strong> Share your code with friends. They get 50 credits on signup, and you get 50 credits when they create their first Meowment!
+                <strong>How it works:</strong> Share your code with friends. They get 100 credits on signup, and you get 100 credits when they create their first Meowment!
               </p>
             </div>
           </div>
