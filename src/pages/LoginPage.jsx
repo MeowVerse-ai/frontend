@@ -46,7 +46,7 @@ const LoginPage = () => {
           if (checkResult.data?.isNewUser) {
             setShowReferralModal(true);
           } else {
-            await completeGoogleLogin('');
+            await completeGoogleLogin('', tokenResponse.access_token);
           }
         } catch (err) {
           setError(err.response?.data?.error || 'Google login failed');
@@ -89,18 +89,15 @@ const LoginPage = () => {
     );
   };
 
-  const completeGoogleLogin = async (code) => {
-    if (!googleAccessToken) {
+  const completeGoogleLogin = async (code, accessToken = googleAccessToken) => {
+    if (!accessToken) {
       setError('Google login failed');
       return;
     }
     setError('');
     setLoading(true);
     try {
-      const result = await authService.googleOAuth(
-        googleAccessToken,
-        code?.trim() || undefined
-      );
+      const result = await authService.googleOAuth(accessToken, code?.trim() || undefined);
       localStorage.setItem('accessToken', result.data.accessToken);
       localStorage.setItem('refreshToken', result.data.refreshToken);
       setUser(result.data.user);
