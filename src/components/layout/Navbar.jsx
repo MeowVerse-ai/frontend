@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { Sparkles, Zap, WandSparkles, PawPrint, User, LogOut, Image, Menu, X, Info, Settings, Gift, BookOpen } from 'lucide-react';
+import logoBody from '../../assets/logo-body.svg';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -32,9 +33,7 @@ const Navbar = () => {
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <Link to="/" className="cursor-pointer hover:scale-105 transition-transform">
-            <span className="text-3xl font-montserrat font-regular tracking-tight gradient-text">
-              MeowVerse
-            </span>
+            <img src={logoBody} alt="MeowVerse logo" className="h-32 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}

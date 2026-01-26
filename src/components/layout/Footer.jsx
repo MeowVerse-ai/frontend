@@ -1,11 +1,16 @@
 import { Link } from 'react-router-dom';
+import logoFull from '../../assets/logo-full.svg';
 
 const Footer = () => {
   return (
     <footer className="relative bg-slate-950 border-t border-purple-500/20 py-8">
       <div className="max-w-7xl mx-auto px-4">
         <div className="text-center">
-          <div className="text-5xl mb-4">🐾</div>
+          <img
+            src={logoFull}
+            alt="MeowVerse logo"
+            className="mx-auto mb-4 h-28 w-auto"
+          />
           <p className="text-gray-400 mb-2">© 2026 MeowVerse Ltd. All rights reserved.</p>
           <Link
             to="/about"

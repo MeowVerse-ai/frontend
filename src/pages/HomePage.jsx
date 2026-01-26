@@ -8,7 +8,7 @@ import { formatDate, formatNumber } from '../utils/helpers';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import Modal from '../components/common/Modal';
 import { buildReportIssueLink, getFriendlyError } from '../utils/errorHandling';
-import { Wand2, Image as ImageIcon } from 'lucide-react';
+import { Image as ImageIcon, Wand2 } from 'lucide-react';
 import { generationService } from '../services/generation.service';
 
 const TABS = [
@@ -38,10 +38,16 @@ const HomePage = () => {
   const [activeDraft, setActiveDraft] = useState(null);
   const [isPublishing, setIsPublishing] = useState(false);
   const observerRef = useRef(null);
+  const promptRef = useRef(null);
   const [liftFloating, setLiftFloating] = useState(false);
   const floatingRef = useRef(null);
   const [floatingHeight, setFloatingHeight] = useState(0);
   const [isExpanded, setIsExpanded] = useState(false);
+  useEffect(() => {
+    if (isExpanded) {
+      promptRef.current?.focus();
+    }
+  }, [isExpanded]);
   const [activeRelay, setActiveRelay] = useState(null);
   const [attachedPreview, setAttachedPreview] = useState(null);
   const [selectedFile, setSelectedFile] = useState(null);
@@ -692,7 +698,7 @@ const HomePage = () => {
       {/* Floating generator fixed above footer */}
       <div
         className="fixed left-1/2 -translate-x-1/2 w-full px-4 z-40 pointer-events-none"
-        style={{ bottom: liftFloating ? `${floatingHeight + 160}px` : '32px' }}
+        style={{ bottom: liftFloating ? `${floatingHeight + 220}px` : '32px' }}
       >
         <div
           ref={floatingRef}
@@ -722,6 +728,7 @@ const HomePage = () => {
               ) : null}
               <div className="relative">
                 <textarea
+                  ref={promptRef}
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
                   placeholder={`Start with a moment — a dream, a thought, a scene, or something you want to share.\nOthers will continue this moment as an interactive story.`}
@@ -787,16 +794,16 @@ const HomePage = () => {
               </div>
             </div>
           ) : (
-            <div className="flex items-center justify-between px-3 py-2 text-white/80 cursor-text">
-              <div className="flex items-center gap-3">
+            <div className="grid grid-cols-[40px_1fr_40px] items-center px-3 py-1 text-white/80 cursor-text">
+              <div className="flex items-center justify-center">
                 <ImageIcon className="w-5 h-5 opacity-70" />
               </div>
-              <div className="flex-1 text-center text-sm sm:text-base font-semibold">
+              <div className="text-center text-sm sm:text-base font-semibold">
                 {isGenerating || creatingDraft
                   ? 'Generating...'
                   : '😼 Start with a moment. Let others continue the story. 😼'}
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center justify-center">
                 <Wand2 className="w-5 h-5 opacity-70" />
               </div>
             </div>
