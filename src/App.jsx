@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { useEffect } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 
 // Pages
 import HomePage from './pages/HomePage';
@@ -101,6 +102,7 @@ function App() {
         <BrowserRouter>
           <ScrollToTop />
           <ConsentBanner />
+          <Analytics />
           <Routes>
           {/* Home Page - Public */}
           <Route path="/" element={
